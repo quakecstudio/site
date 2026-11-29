@@ -106,6 +106,11 @@ its keys:</p>
   your mod's classes, and <code>target</code>, <code>killtarget</code> and the other keys your code fires
   entities by list the map's targetnames, each with what has it (<code>gate   func_door</code>). A name no
   entity has yet is marked. Use the arrow keys and Enter, or click, to take one.</li>
+<li>A key whose values the class's <code>/*QUAKED*/</code> comment numbers, such as a door's <code>sounds</code>,
+  offers those values with their names (<code>1   stone</code>) and shows the name of the one set beside
+  the field. A key your code passes to <code>changelevel</code>, <code>precache_model</code> or <code>precache_sound</code>,
+  such as a <code>trigger_changelevel</code>'s <code>map</code>, offers the project's and the game's levels, models
+  or sounds, and a name no file has is marked.</li>
 <li><strong>New key</strong> offers the keys the entity's class reads, as you type, each with its type, default
   and what the class's <code>/*QUAKED*/</code> comment says of it; taking one fills in its default. Any other
   key, such as a compiler's <code>_minlight</code>, is typed and added with <strong>Add key</strong>.</li>
@@ -216,6 +221,19 @@ the check cannot follow, such as a <code>trigger_push</code> or a mod's own enti
 it may make the answer wrong.</p>
 <p>The <strong>Issues</strong> tab's <strong>Check map</strong> lists the map's other problems, checked against your mod's
 QuakeC: a key no field of its class reads, such as a misspelled <code>speed</code>, and a missing texture.</p>
+<p>It also checks the player starts for the game the
+<a href="play-loop.html#coop-deathmatch-and-bots">play options</a> chose, each line saying what the
+game's code does then:</p>
+<ul>
+<li>a deathmatch map with fewer deathmatch starts than its players and bots (4 when deathmatch is
+  not the game chosen), so players spawn on each other;</li>
+<li>coop chosen for two or more with no <code>info_player_coop</code>, so every player spawns at the
+  <code>info_player_start</code>. <strong>Add coop start</strong> places one beside it;</li>
+<li>a start whose player would be in a solid brush. <strong>Move to</strong> puts it at the nearest height
+  where a player stands;</li>
+<li>two starts close enough that a player spawning at one telefrags a player standing on the
+  other. <strong>Move to</strong> puts the later one aside.</li>
+</ul>
 <figure>
 <img alt="The Issues tab listing a misspelled key and a missing texture" src="img/map-issues.png" />
 <figcaption>The Issues tab listing a misspelled key and a missing texture.</figcaption>
@@ -225,6 +243,9 @@ QuakeC: a key no field of its class reads, such as a misspelled <code>speed</cod
 puts you where the 3D view's camera is, facing its way. If the camera is in a wall or in the
 air, the player is moved up or down to the nearest place they fit. Walk around, then come back
 to the editor, change something and press it again.</p>
+<p>It plays the game the toolbar's
+<a href="play-loop.html#coop-deathmatch-and-bots">play options</a> chose: single player, or coop or
+deathmatch with the players and bots set there, the first player at the camera.</p>
 <h2 id="8-if-something-goes-wrong">8. If something goes wrong</h2>
 <p>The editor keeps a backup of the open map every minute while it has unsaved edits, and one each
 time you save, in an <code>autosave</code> folder beside the map; the last 20 are kept. <strong>Restore the
