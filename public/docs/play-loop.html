@@ -90,6 +90,10 @@ in about a second, the map going on.</p>
 <td><strong>Restart map</strong></td>
 <td>Starts the running map again.</td>
 </tr>
+<tr>
+<td><strong>Play options</strong></td>
+<td>Chooses the game Play starts: single player, coop or deathmatch, the players on this computer and the bots. See <a href="#coop-deathmatch-and-bots">Coop, deathmatch and bots</a>.</td>
+</tr>
 </tbody>
 </table>
 <figure>
@@ -102,6 +106,22 @@ you move it. <kbd class="combo"><kbd>Cmd</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></kbd>
 its own window: a running game stops, and the next Play starts it there.</p>
 <p>Each button has a key: <kbd>F5</kbd> plays, <kbd class="combo"><kbd>Shift</kbd>+<kbd>F5</kbd></kbd> stops, <kbd>F6</kbd> pauses, <kbd>F8</kbd> resumes and
 <kbd>F10</kbd> steps a frame (<a href="keys.html#building-and-playing">Keys</a>).</p>
+<h2 id="coop-deathmatch-and-bots">Coop, deathmatch and bots</h2>
+<p><strong>Play options</strong>, the button after the run controls, chooses what Play and the map editor's
+<a href="map-editor.html#7-play-from-here">Play from here</a> start:</p>
+<ul>
+<li>the game: single player, coop or deathmatch;</li>
+<li><strong>Players on this computer</strong>, 1 to 4. Each player after the first plays in a window of its
+  own, with its own keys, mouse and view; keys go to the window that has the focus, and closing
+  a player's window drops that player;</li>
+<li><strong>Bots</strong>, and the <strong>Bot skill</strong>: easy, normal, hard, nightmare or the game's own skill.</li>
+</ul>
+<p>The default is single player with no bots. A bot is a player whose moves the app makes, so it
+plays any mod through the mod's own QuakeC. It finds its way to weapons, armour, health,
+ammunition and powerups, fights the other players in deathmatch and the monsters in coop, and
+respawns when it dies. In a game started with room for more players, <code>addbot</code> at the console
+brings another in, with a skill from 0 to 3 and a name if you give them, and <code>removebot</code> drops
+one.</p>
 <h2 id="save-to-reload">Save to reload</h2>
 <p>Each time you save a file while the game runs, the IDE builds the project and reloads the new
 program in the game. The map, the monsters and the player stay where they were; the new code
@@ -118,12 +138,16 @@ classname, with a filter. Click one to select it.</p>
 read only. Pause, and each field can be edited: type a new value and press Enter. The new
 values are sent to the game when you resume. A field that holds a function, such as <code>think</code>,
 is a link to that function's definition, and <strong>Open its spawn function</strong> opens the function
-named after the classname.</p>
+named after the classname. A field that holds an entity offers the edicts in use as you type
+(<code>monster_army #7</code>), and one that holds a function offers your mod's functions.</p>
 <p>While the game is paused, a click in its window selects the edict under the pointer and opens
 its spawn function.</p>
 <h2 id="the-console">The console</h2>
 <p>The <strong>Console</strong> tab, at the bottom, shows what the game prints, its errors marked, with a
-filter. Its box sends a line to the game's console, such as <code>impulse 9</code> or <code>map e1m1</code>.</p>
+filter. Its box sends a line to the game's console, such as <code>impulse 9</code> or <code>map e1m1</code>. As you
+type, it offers the game's commands and settings, each setting with its default
+(<code>sv_gravity</code>, 800 by default), and after <code>map</code> or <code>changelevel</code> the game's levels. Use the
+arrow keys and Enter, or click, to take one; Enter then runs the line.</p>
 <h2 id="tests">Tests</h2>
 <p>The project's tests are its <code>test_</code> functions, each run alone in the VM, and its
 <code>tests/*.scenario</code> files, each played in the server simulation on the game's own maps. A

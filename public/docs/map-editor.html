@@ -106,6 +106,11 @@ its keys:</p>
   your mod's classes, and <code>target</code>, <code>killtarget</code> and the other keys your code fires
   entities by list the map's targetnames, each with what has it (<code>gate   func_door</code>). A name no
   entity has yet is marked. Use the arrow keys and Enter, or click, to take one.</li>
+<li>A key whose values the class's <code>/*QUAKED*/</code> comment numbers, such as a door's <code>sounds</code>,
+  offers those values with their names (<code>1   stone</code>) and shows the name of the one set beside
+  the field. A key your code passes to <code>changelevel</code>, <code>precache_model</code> or <code>precache_sound</code>,
+  such as a <code>trigger_changelevel</code>'s <code>map</code>, offers the project's and the game's levels, models
+  or sounds, and a name no file has is marked.</li>
 <li><strong>New key</strong> offers the keys the entity's class reads, as you type, each with its type, default
   and what the class's <code>/*QUAKED*/</code> comment says of it; taking one fills in its default. Any other
   key, such as a compiler's <code>_minlight</code>, is typed and added with <strong>Add key</strong>.</li>
@@ -122,6 +127,24 @@ grid, <kbd class="combo"><kbd>Alt</kbd>+<kbd>Left</kbd></kbd> or <kbd class="com
 the map. <a href="keys.html#the-map-editor">Keys</a> lists the rest.</p>
 <p><strong>Hide</strong>, <strong>Isolate</strong>, <strong>Lock</strong>, <strong>Show all</strong> and <strong>Unlock all</strong> in Properties act on the
 selection, and <strong>Show</strong> in the toolbar filters the entities by skill, coop and deathmatch.</p>
+<p><strong>Fire</strong>, on an entity's context menu and beside its classname in Properties, fires it as the
+game would, with your mod's QuakeC, and shows in the <strong>Logic</strong> tab below the view what the code
+did, step by step: each <code>use</code>, <code>touch</code> and <code>think</code> it reached, each entity found by its
+<code>targetname</code>, removed or spawned, each message and sound, and the fields it wrote. Time is
+simulated, so a <code>delay</code> of two seconds shows as two seconds. Click a step to select its entity;
+the scrubber steps through the trace while the view lights the links fired so far. Nothing
+changes, neither the map nor a game playing it. <strong>Check logic</strong>, in the same tab, fires every
+entity that has targets and lists what only running shows: a target with no <code>use</code>, a chain
+that removes an entity and then fires it, a chain that loops or stops the game with an error,
+and an entity whose targets can never fire, such as a <code>trigger_counter</code> whose <code>count</code> is
+more than the entities that fire it. These join the Issues tab.</p>
+<p><strong>Count</strong>, in the <strong>Balance</strong> tab, spawns the map with your mod's QuakeC on each skill, in
+single player, coop or deathmatch, and shows a column for each skill: the monsters by class with
+the health their code gives them, the weapons, the ammunition with the damage it does with id's
+weapons, the health and armour, the secrets, and the damage over the monsters' health. It counts
+the whole map, the selection, or one layer or group. Click a row to select its entities, or a
+skill's heading to show the map as that skill spawns it. A mod's own monsters and pickups count
+as its code makes them.</p>
 <h2 id="4-build-with-brushes">4. Build with brushes</h2>
 <p>The toolbar's tools make and change brushes:</p>
 <ul>
@@ -170,6 +193,13 @@ world.</p>
 </ul>
 <p>The compilers are QuakeC Studio's own, built into the app and checked against id's tools and
 ericw-tools. Coloured lights, with a <code>_color</code> key, write a <code>.lit</code> beside the BSP.</p>
+<p>After a compile, <strong>Engine limits</strong> in Properties shows how much of your project's target
+engine's limits the map uses: a meter for each, worst first, red when past and amber when within
+10%, the rest folded under <strong>The other limits</strong>. They cover each part of the BSP, the largest
+face, and the edicts, models, sounds and light styles the map spawns with your QuakeC on each
+skill. Each engine's limits are read from its own source; the 2021 rerelease's are not known,
+since its source is not public. A limit past or near joins the Issues tab, and so does a map that
+had to be written as BSP2 when the target cannot load it.</p>
 <h2 id="6-find-a-leak">6. Find a leak</h2>
 <p>A map leaks when an entity can reach the void through a gap in the world's brushes. <strong>Check for
 leaks</strong> says which entity the void reaches, draws the trail from it to the outside in the view,
@@ -180,8 +210,30 @@ textures the map's WADs lack.</p>
 <figcaption>A leak's trail, from the entity to the outside.</figcaption>
 </figure>
 <p>When the map is sealed, it says <strong>The map is sealed: no entity is in reach of the void.</strong></p>
+<p><strong>Check for leaks</strong>, and every compile, also checks that the map can be finished. It follows a
+player from the start: walking up steps, falling, swimming, jumping onto a ledge up to 43 units
+high and across a gap up to 240 wide, riding lifts, trains and teleporters, and opening doors with
+keys, buttons, triggers and monsters killed, as the game's code does. Properties then says
+whether <strong>A player can reach the exit from the start</strong>, how many places a player can come to
+and not leave, and how many keys, weapons, items or secrets are never reached. Each such place is
+drawn in the view as a red box, and its line in the Issues tab takes the camera to it. Something
+the check cannot follow, such as a <code>trigger_push</code> or a mod's own entity, is counted too, since
+it may make the answer wrong.</p>
 <p>The <strong>Issues</strong> tab's <strong>Check map</strong> lists the map's other problems, checked against your mod's
 QuakeC: a key no field of its class reads, such as a misspelled <code>speed</code>, and a missing texture.</p>
+<p>It also checks the player starts for the game the
+<a href="play-loop.html#coop-deathmatch-and-bots">play options</a> chose, each line saying what the
+game's code does then:</p>
+<ul>
+<li>a deathmatch map with fewer deathmatch starts than its players and bots (4 when deathmatch is
+  not the game chosen), so players spawn on each other;</li>
+<li>coop chosen for two or more with no <code>info_player_coop</code>, so every player spawns at the
+  <code>info_player_start</code>. <strong>Add coop start</strong> places one beside it;</li>
+<li>a start whose player would be in a solid brush. <strong>Move to</strong> puts it at the nearest height
+  where a player stands;</li>
+<li>two starts close enough that a player spawning at one telefrags a player standing on the
+  other. <strong>Move to</strong> puts the later one aside.</li>
+</ul>
 <figure>
 <img alt="The Issues tab listing a misspelled key and a missing texture" src="img/map-issues.png" />
 <figcaption>The Issues tab listing a misspelled key and a missing texture.</figcaption>
@@ -191,6 +243,9 @@ QuakeC: a key no field of its class reads, such as a misspelled <code>speed</cod
 puts you where the 3D view's camera is, facing its way. If the camera is in a wall or in the
 air, the player is moved up or down to the nearest place they fit. Walk around, then come back
 to the editor, change something and press it again.</p>
+<p>It plays the game the toolbar's
+<a href="play-loop.html#coop-deathmatch-and-bots">play options</a> chose: single player, or coop or
+deathmatch with the players and bots set there, the first player at the camera.</p>
 <h2 id="8-if-something-goes-wrong">8. If something goes wrong</h2>
 <p>The editor keeps a backup of the open map every minute while it has unsaved edits, and one each
 time you save, in an <code>autosave</code> folder beside the map; the last 20 are kept. <strong>Restore the
@@ -202,7 +257,8 @@ mine</strong>, or <strong>Compare</strong> to see the difference.</p>
 open, makes a playable level and opens it: rooms of several shapes and scales on several
 floors, joined by passages, stairs, lifts and doors, from a start to an exit, with lights,
 monsters, weapons, ammunition and health. It is written to the project as
-<code>maps/random&lt;seed&gt;.map</code>, sealed, and compiles with no leak. Press <strong>Play from here</strong> to walk it, or change it as any other map.</p>
+<code>maps/random&lt;seed&gt;.map</code>, sealed, and compiles with no leak. Each level is checked as above
+before it is opened, and one a player could get stuck in is never made. Press <strong>Play from here</strong> to walk it, or change it as any other map.</p>
 <figure>
 <img alt="A level made by New Random Map, compiled and lit: a dim stone passage leads out of the first room toward a bright second room with a stair." src="/assets/shots/showcase-generated-1440.jpg" srcset="/assets/shots/showcase-generated-1440.jpg 1440w, /assets/shots/showcase-generated-2880.jpg 2880w" sizes="(max-width: 48rem) 100vw, 46rem" width="1440" height="900" loading="lazy" />
 <figcaption>A random map after a Full compile, seen from its first room.</figcaption>
