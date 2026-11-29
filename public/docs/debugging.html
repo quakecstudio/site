@@ -76,7 +76,10 @@ Debugger tab fills in:</p>
 <li><strong>Call stack</strong>: the function that stopped, and each function that called it. A frame the
   engine called from is marked <code>engine</code>.</li>
 <li><strong>Variables and watches</strong>: each watch's value. Add one in its box, for example
-  <code>self.owner.health</code>, and remove one with its <strong>×</strong>. Watches are read each time the game stops.</li>
+  <code>self.owner.health</code>, and remove one with its <strong>×</strong>. As you type, the box offers what can be read where the game
+  stopped: the locals, parameters and globals visible on that line and the fields of <code>self</code>,
+  each with its type. Any other expression is added with Enter. Watches are read each time the
+  game stops.</li>
 </ul>
 <figure>
 <img alt="The game stopped at a breakpoint in ai_stand, with the call stack, watches and breakpoints in the Debugger tab" src="/assets/shots/showcase-debugger-1440.jpg" srcset="/assets/shots/showcase-debugger-1440.jpg 1440w, /assets/shots/showcase-debugger-2880.jpg 2880w" sizes="(max-width: 48rem) 100vw, 46rem" width="1440" height="900" loading="lazy" />

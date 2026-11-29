@@ -67,6 +67,47 @@
 <a href="https://github.com/quakecstudio/editor/releases">release notes on GitHub</a> have every change
 and every package. To update, see <a href="install.html#updating">Updating</a>.</p>
 
+<h2 id="2026-11-5">2026.11.5</h2>
+<p>Play coop and deathmatch on your own computer, with up to four players and with bots that play
+any mod, and more fields offer what the app already knows as you type.</p>
+<h3 id="2026-11-5-coop-and-deathmatch">Coop and deathmatch</h3>
+<ul>
+<li><strong>Play options.</strong> A button beside Play chooses single player, coop or deathmatch, the
+  players on this computer and the bots with their skill. Play and Play from here both use it.
+  See <a href="play-loop.html#coop-deathmatch-and-bots">Coop, deathmatch and bots</a>.</li>
+<li><strong>Up to four players on one computer.</strong> Each player after the first plays in a window
+  of its own, with its own keys, mouse and view.</li>
+<li><strong>Bots that play any mod.</strong> A bot is a player whose moves the app makes, so your mod's
+  own player code runs it. Bots find their way to weapons, armour, health and ammunition, fight
+  the other players in deathmatch and the monsters in coop, and respawn. <code>addbot</code> and
+  <code>removebot</code> at the console bring one in and drop one.</li>
+<li><strong>Player starts are checked.</strong> Check map lists too few deathmatch starts for the
+  players and bots, coop with no coop start, a start in solid, and two starts close enough to
+  telefrag, each with a fix where there is one. See
+  <a href="map-editor.html#6-find-a-leak">Find a leak</a>.</li>
+</ul>
+<h3 id="2026-11-5-known-values">Fields that offer what the app knows</h3>
+<ul>
+<li><strong>The console</strong> offers the game's commands and settings as you type, each setting with
+  its default, and the game's levels after <code>map</code> or <code>changelevel</code>. See
+  <a href="play-loop.html#the-console">The console</a>.</li>
+<li><strong>Add watch</strong> offers the locals, parameters, globals and fields of <code>self</code> where the
+  game stopped, each with its type.</li>
+<li><strong>The paused game's Properties</strong> offer the edicts in use for an entity field and your
+  mod's functions for a function field.</li>
+<li><strong>Map keys.</strong> A key whose values the class's <code>/*QUAKED*/</code> comment numbers, such as
+  <code>sounds</code>, offers them by name, and a key your code reads as a level, model or sound offers
+  the project's and the game's files. See
+  <a href="map-editor.html#3-edit-entities">Edit entities</a>.</li>
+<li><strong>The settings file</strong> completes its tables, keys and values with
+  <kbd class="combo"><kbd>Ctrl</kbd>+<kbd>Space</kbd></kbd>. See <a href="settings.html#where-settings-are-kept">Settings</a>.</li>
+</ul>
+<h3 id="2026-11-5-fixed">Fixed</h3>
+<ul>
+<li>An enum that names itself as its base, such as <code>enum a : a { b };</code>, is reported as an error
+  in place of stopping the app.</li>
+</ul>
+
 <h2 id="2026-11-4">2026.11.4</h2>
 <p>The map editor checks what a map does when it is played: whether it can be finished, what its
 triggers fire, what each skill holds, and how close it comes to the engine's limits.</p>
